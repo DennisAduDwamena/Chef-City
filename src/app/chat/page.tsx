@@ -40,7 +40,7 @@ const allEmojis = ['😀','😁','😂','🤣','😃','😄','😅','😆','😉
 
 const INITIAL_CHATS: Chat[] = [
   {
-    id: 1,
+    id: '1',
     name: 'Sarah Jenkins',
     time: '10:42 AM',
     unread: 2,
@@ -54,7 +54,7 @@ const INITIAL_CHATS: Chat[] = [
     ]
   },
   {
-    id: 2,
+    id: '2',
     name: 'Michael Chen',
     time: '09:15 AM',
     unread: 0,
@@ -65,7 +65,7 @@ const INITIAL_CHATS: Chat[] = [
     ]
   },
   {
-    id: 3,
+    id: '3',
     name: 'Jessica K.',
     time: 'Yesterday',
     unread: 0,
@@ -132,7 +132,7 @@ export default function LiveChat() {
             text: m.text,
             time: formatTime(m.timestamp || Date.now()),
             timestamp: m.timestamp || Date.now(),
-            readStatus: 'delivered',
+            readStatus: 'delivered' as const,
             starred: false,
             pinned: false
           })).sort((a, b) => a.timestamp - b.timestamp) : [];
